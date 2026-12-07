@@ -26,7 +26,7 @@
                     <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-white drop-shadow-xs">{{ $title }}</h2>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] font-bold uppercase tracking-wider text-white">
                         <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
-                        SI-TU
+                        SIM-TU
                     </span>
                 </div>
                 @if(!empty($subtitle))

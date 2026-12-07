@@ -1,4 +1,4 @@
-# SI-TU (Sistem Informasi Terpadu Administrasi Tata Usaha)
+# SIM-TU (Sistem Informasi Terpadu Administrasi Tata Usaha)
 ## SMP Negeri 1 Sampang — Kabupaten Cilacap
 
 Aplikasi web manajemen administrasi Tata Usaha terpadu berbasis **Laravel 13**, **Tailwind CSS**, **Alpine.js**, dan **Chart.js** yang menggabungkan:

@@ -2,7 +2,7 @@
 
 @section('title', 'Manajemen Pengguna')
 @section('header', 'Manajemen Pengguna')
-@section('subheader', 'Pengaturan akun dan hak akses pengguna SI-TU')
+@section('subheader', 'Pengaturan akun dan hak akses pengguna SIM-TU')
 
 @section('content')
     @php
@@ -15,7 +15,7 @@
         'title' => 'Dasbor Manajemen Pengguna',
         'subtitle' => 'Kelola akun operator, pimpinan, staf tata usaha, dan petugas piket.',
         'cards' => [
-            ['label' => 'Total Akun Terdaftar', 'value' => $totalUsers, 'sub' => 'Pengguna aktif SI-TU', 'icon' => 'users', 'color' => 'blue'],
+            ['label' => 'Total Akun Terdaftar', 'value' => $totalUsers, 'sub' => 'Pengguna aktif SIM-TU', 'icon' => 'users', 'color' => 'blue'],
             ['label' => 'Pimpinan & Admin TU', 'value' => $adminKepsek, 'sub' => 'Akses penuh & validasi', 'icon' => 'shield', 'color' => 'indigo'],
             ['label' => 'Staf TU & Piket', 'value' => $stafPiket, 'sub' => 'Operasional & layanan', 'icon' => 'user-check', 'color' => 'cyan'],
         ],

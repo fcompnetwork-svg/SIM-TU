@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Skrip Deploy SI-TU untuk Server HestiaCP (PHP 8.3 / 8.4)
+# Skrip Deploy SIM-TU untuk Server HestiaCP (PHP 8.3 / 8.4)
 # Jalankan dari root folder aplikasi: /home/<USER>/web/<DOMAIN>/public_html
 
 echo "=== [1/6] Mengaktifkan mode pemeliharaan ==="
@@ -29,5 +29,5 @@ echo "=== [6/6] Mengatur izin direktori & menonaktifkan mode pemeliharaan ==="
 chmod -R 775 storage bootstrap/cache
 php artisan up
 
-echo "Deploy SI-TU ke HestiaCP selesai!"
+echo "Deploy SIM-TU ke HestiaCP selesai!"
 

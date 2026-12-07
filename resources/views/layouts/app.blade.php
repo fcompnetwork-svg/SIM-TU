@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'SI-TU') — SMP Negeri 1 Sampang</title>
+    <title>@yield('title', 'SIM-TU') — SMP Negeri 1 Sampang</title>
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo_smpn1sampang.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -115,7 +115,7 @@
                         <img src="{{ asset('images/logo_smpn1sampang.png') }}" alt="Logo SMP Negeri 1 Sampang" class="w-full h-full object-contain">
                     </div>
                     <div class="leading-tight min-w-0" :class="sidebarCollapsed ? 'lg:hidden' : ''">
-                        <div class="font-extrabold text-base tracking-wide bg-gradient-to-r from-blue-800 to-cyan-600 bg-clip-text text-transparent">SI-TU</div>
+                        <div class="font-extrabold text-base tracking-wide bg-gradient-to-r from-blue-800 to-cyan-600 bg-clip-text text-transparent">SIM-TU</div>
                         <div class="text-[11px] text-slate-500 truncate">SMP Negeri 1 Sampang</div>
                     </div>
                 </a>

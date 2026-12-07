@@ -1,4 +1,4 @@
-# Panduan Push & Deploy SI-TU ke HestiaCP (PHP 8.3 / 8.4)
+# Panduan Push & Deploy SIM-TU ke HestiaCP (PHP 8.3 / 8.4)
 
 ## 1. Persiapan di Panel HestiaCP
 1. Buat **Web Domain** baru (misal `situ.smpn1sampang.sch.id`).

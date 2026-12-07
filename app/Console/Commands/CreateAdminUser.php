@@ -16,7 +16,7 @@ class CreateAdminUser extends Command
 
     public function handle(): int
     {
-        $this->info('=== Pembuatan Akun Resmi SI-TU SMP Negeri 1 Sampang ===');
+        $this->info('=== Pembuatan Akun Resmi SIM-TU SMP Negeri 1 Sampang ===');
 
         $name = $this->ask('Nama Lengkap (beserta gelar jika ada)');
         $email = $this->ask('Alamat Email');

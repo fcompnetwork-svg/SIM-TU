@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
-    <title>Masuk Sistem — SI-TU SMP Negeri 1 Sampang</title>
+    <title>Masuk Sistem — SIM-TU SMP Negeri 1 Sampang</title>
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo_smpn1sampang.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -76,7 +76,7 @@
                     </div>
 
                     <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-blue-800 to-cyan-600 bg-clip-text text-transparent">
-                        SI-TU
+                        SIM-TU
                     </h1>
                     <p class="text-xs text-slate-500 mt-1">Sistem Informasi Administrasi Tata Usaha</p>
                     <p class="text-sm font-semibold text-blue-800 mt-0.5">SMP Negeri 1 Sampang</p>

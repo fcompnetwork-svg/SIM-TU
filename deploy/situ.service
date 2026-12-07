@@ -1,5 +1,5 @@
 [Unit]
-Description=SI-TU SMP Negeri 1 Sampang (Laravel Web Server)
+Description=SIM-TU SMP Negeri 1 Sampang (Laravel Web Server)
 After=network.target
 
 [Service]
