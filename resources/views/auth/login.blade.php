@@ -55,123 +55,140 @@
     <div class="fixed -bottom-28 -right-20 w-[28rem] h-[28rem] rounded-full bg-blue-400/25 blur-3xl orb-reverse pointer-events-none"></div>
     <div class="fixed top-1/3 right-1/4 w-64 h-64 rounded-full bg-sky-300/25 blur-3xl orb-slow pointer-events-none"></div>
 
-    <div class="relative z-10 w-full max-w-[430px] auth-card-enter">
+    <div class="relative z-10 w-full max-w-[920px] auth-card-enter">
         {{-- Outer neon rim --}}
         <div class="p-[1.5px] rounded-3xl bg-gradient-to-br from-cyan-400/70 via-white/90 to-blue-500/60 shadow-[0_24px_70px_-15px_rgba(14,165,233,0.32)]">
-            <div class="relative rounded-[22px] bg-white/70 backdrop-blur-2xl overflow-hidden border border-white/80">
+            <div class="relative rounded-[22px] bg-white/75 backdrop-blur-2xl overflow-hidden border border-white/80">
                 {{-- Top animated neon bar --}}
                 <div class="h-1 w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-sky-400 neon-line-anim"></div>
 
-                {{-- Header --}}
-                <div class="px-7 pt-8 pb-5 text-center relative">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50/90 border border-cyan-200/80 text-[11px] font-semibold tracking-wider uppercase text-sky-700 mb-4 shadow-sm">
-                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 shadow-[0_0_8px_#06b6d4] animate-pulse"></span>
-                        Portal Administrasi Terpadu
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    {{-- Left Panel: Scan QR Buku Tamu Digital (lebih besar, tampil di kiri pada desktop & di bawah pada mobile) --}}
+                    <div class="order-2 md:order-1 md:col-span-5 relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-cyan-800 text-white p-7 sm:p-8 flex flex-col items-center justify-between text-center">
+                        {{-- Ambient glow inside left panel --}}
+                        <div class="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
+                        <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-blue-400/20 blur-2xl pointer-events-none"></div>
+
+                        <div class="relative z-10 w-full">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-cyan-300/30 text-[11px] font-semibold tracking-wider uppercase text-cyan-200 mb-3">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse"></span>
+                                Layanan Mandiri Tamu
+                            </div>
+                            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center justify-center gap-2">
+                                <i data-lucide="qr-code" class="w-5 h-5 text-cyan-300 shrink-0"></i>
+                                <span>Scan QR Buku Tamu Digital</span>
+                            </h2>
+                            <p class="text-xs text-sky-100/85 mt-1.5 leading-relaxed max-w-xs mx-auto">
+                                Arahkan kamera HP Anda ke barcode 2D di bawah ini untuk mengisi Buku Tamu secara langsung tanpa perlu login.
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 my-6">
+                            <div class="p-4 rounded-3xl bg-white shadow-[0_20px_50px_-12px_rgba(6,182,212,0.55)] ring-4 ring-cyan-300/30 inline-block transition-transform duration-300 hover:scale-[1.03]">
+                                {!! \App\Services\QrCodeService::svg(route('buku-tamu.kiosk'), 200) !!}
+                            </div>
+                            <div class="mt-2.5 text-[11px] font-medium text-cyan-200/90 tracking-wide">
+                                Scan menggunakan kamera HP / Google Lens
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 w-full space-y-2.5">
+                            <a href="{{ route('buku-tamu.kiosk') }}"
+                               class="w-full py-2.5 px-4 rounded-xl bg-white text-blue-900 hover:bg-cyan-50 font-semibold text-xs sm:text-sm shadow-lg transition-all duration-200 flex items-center justify-center gap-2">
+                                <i data-lucide="tablet" class="w-4 h-4 text-cyan-600"></i>
+                                <span>Buka Kios Buku Tamu</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="{{ route('bhp.permintaan.public') }}"
+                               class="w-full py-2 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sky-100 font-medium text-xs transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <i data-lucide="package-plus" class="w-3.5 h-3.5 text-cyan-300"></i>
+                                <span>Form Permintaan Barang (BHP)</span>
+                            </a>
+                        </div>
                     </div>
 
-                    <div class="w-20 h-20 mx-auto rounded-2xl bg-white/90 backdrop-blur-md border border-cyan-200/80 flex items-center justify-center p-2 mb-4 logo-neon-pulse transition-transform duration-300 hover:scale-105">
-                        <img src="{{ asset('images/logo_smpn1sampang.png') }}"
-                             alt="Logo SMP Negeri 1 Sampang"
-                             class="w-full h-full object-contain drop-shadow-sm">
-                    </div>
-
-                    <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-blue-800 to-cyan-600 bg-clip-text text-transparent">
-                        SIM-TU
-                    </h1>
-                    <p class="text-xs text-slate-500 mt-1">Sistem Informasi Administrasi Tata Usaha</p>
-                    <p class="text-sm font-semibold text-blue-800 mt-0.5">SMP Negeri 1 Sampang</p>
-                </div>
-
-                {{-- Form --}}
-                <div class="px-7 pb-7 pt-2">
-                    @if(session('success'))
-                        <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50/90 backdrop-blur border border-emerald-200 text-emerald-700 text-sm flex items-center gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
-                            <span>{{ session('success') }}</span>
-                        </div>
-                    @endif
-
-                    @if($errors->any())
-                        <div class="mb-4 px-4 py-3 rounded-xl bg-red-50/90 backdrop-blur border border-red-200 text-red-700 text-sm flex items-center gap-2">
-                            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-                            <span>{{ $errors->first() }}</span>
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('login.post') }}" class="space-y-4">
-                        @csrf
-                        <div>
-                            <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Alamat Email</label>
-                            <div class="relative group">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-cyan-500 transition-colors">
-                                    <i data-lucide="mail" class="w-4 h-4"></i>
-                                </span>
-                                <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
-                                       placeholder="nama@smpn1sampang.sch.id"
-                                       class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/80 backdrop-blur border border-sky-200/90 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/20 focus:shadow-[0_0_20px_rgba(6,182,212,0.2)] outline-none transition-all duration-200">
+                    {{-- Right Panel: Form Login SIM-TU --}}
+                    <div class="order-1 md:order-2 md:col-span-7 flex flex-col justify-center">
+                        {{-- Header --}}
+                        <div class="px-7 sm:px-9 pt-8 pb-4 text-center relative">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50/90 border border-cyan-200/80 text-[11px] font-semibold tracking-wider uppercase text-sky-700 mb-4 shadow-sm">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 shadow-[0_0_8px_#06b6d4] animate-pulse"></span>
+                                Portal Administrasi Terpadu
                             </div>
+
+                            <div class="w-20 h-20 mx-auto rounded-2xl bg-white/90 backdrop-blur-md border border-cyan-200/80 flex items-center justify-center p-2 mb-3.5 logo-neon-pulse transition-transform duration-300 hover:scale-105">
+                                <img src="{{ asset('images/logo_smpn1sampang.png') }}"
+                                     alt="Logo SMP Negeri 1 Sampang"
+                                     class="w-full h-full object-contain drop-shadow-sm">
+                            </div>
+
+                            <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-blue-800 to-cyan-600 bg-clip-text text-transparent">
+                                SIM-TU
+                            </h1>
+                            <p class="text-xs text-slate-500 mt-1">Sistem Informasi Administrasi Tata Usaha</p>
+                            <p class="text-sm font-semibold text-blue-800 mt-0.5">SMP Negeri 1 Sampang</p>
                         </div>
 
-                        <div>
-                            <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Kata Sandi</label>
-                            <div class="relative group">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-cyan-500 transition-colors">
-                                    <i data-lucide="lock" class="w-4 h-4"></i>
-                                </span>
-                                <input type="password" id="password" name="password" required
-                                       placeholder="••••••••"
-                                       class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/80 backdrop-blur border border-sky-200/90 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/20 focus:shadow-[0_0_20px_rgba(6,182,212,0.2)] outline-none transition-all duration-200">
-                                <button type="button" onclick="togglePassword()" aria-label="Tampilkan sandi"
-                                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-cyan-600 transition-colors">
-                                    <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between text-xs pt-0.5 gap-2">
-                            <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer select-none">
-                                <input type="checkbox" name="remember" class="rounded border-sky-300 text-cyan-600 focus:ring-cyan-400">
-                                <span>Ingat sesi saya</span>
-                            </label>
-                            <div class="flex items-center gap-3">
-                                <a href="{{ route('bhp.permintaan.public') }}"
-                                   class="inline-flex items-center gap-1 text-blue-600 hover:text-cyan-600 font-semibold transition-colors">
-                                    <span>Permintaan BHP</span>
-                                </a>
-                                <span class="text-slate-300">|</span>
-                                <a href="{{ route('buku-tamu.kiosk') }}"
-                                   class="inline-flex items-center gap-1 text-sky-600 hover:text-cyan-600 font-semibold transition-colors">
-                                    <span>Buku Tamu</span>
-                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <button type="submit"
-                                class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-sky-500 hover:from-cyan-400 hover:via-blue-500 hover:to-sky-400 text-white font-semibold text-sm shadow-[0_10px_28px_-6px_rgba(14,165,233,0.65)] hover:shadow-[0_14px_34px_-6px_rgba(6,182,212,0.85)] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2">
-                            <i data-lucide="log-in" class="w-4 h-4"></i>
-                            <span>Masuk ke Sistem</span>
-                        </button>
-                    </form>
-
-                    {{-- Barcode 2D (QR Code) Scan Buku Tamu Digital --}}
-                    <div class="mt-6 pt-5 border-t border-sky-200/70">
-                        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-sky-50/75 border border-sky-200/80">
-                            <div class="p-1.5 rounded-xl bg-white border border-sky-200 shadow-xs shrink-0">
-                                {!! \App\Services\QrCodeService::svg(route('buku-tamu.kiosk'), 84) !!}
-                            </div>
-                            <div class="min-w-0">
-                                <div class="text-xs font-bold text-blue-900 flex items-center gap-1">
-                                    <i data-lucide="qr-code" class="w-3.5 h-3.5 text-cyan-600"></i>
-                                    <span>Scan QR Buku Tamu Digital</span>
+                        {{-- Form --}}
+                        <div class="px-7 sm:px-9 pb-8 pt-2">
+                            @if(session('success'))
+                                <div class="mb-4 px-4 py-3 rounded-xl bg-emerald-50/90 backdrop-blur border border-emerald-200 text-emerald-700 text-sm flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                                    <span>{{ session('success') }}</span>
                                 </div>
-                                <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                                    Arahkan kamera HP ke barcode 2D ini untuk mengisi Buku Tamu tanpa login.
-                                </p>
-                                <a href="{{ route('buku-tamu.kiosk') }}" class="inline-block mt-1 text-[11px] font-semibold text-blue-700 hover:underline">
-                                    Buka Buku Tamu &rarr;
-                                </a>
-                            </div>
+                            @endif
+
+                            @if($errors->any())
+                                <div class="mb-4 px-4 py-3 rounded-xl bg-red-50/90 backdrop-blur border border-red-200 text-red-700 text-sm flex items-center gap-2">
+                                    <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                                    <span>{{ $errors->first() }}</span>
+                                </div>
+                            @endif
+
+                            <form method="POST" action="{{ route('login.post') }}" class="space-y-4">
+                                @csrf
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Alamat Email</label>
+                                    <div class="relative group">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-cyan-500 transition-colors">
+                                            <i data-lucide="mail" class="w-4 h-4"></i>
+                                        </span>
+                                        <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
+                                               placeholder="nama@smpn1sampang.sch.id"
+                                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/80 backdrop-blur border border-sky-200/90 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/20 focus:shadow-[0_0_20px_rgba(6,182,212,0.2)] outline-none transition-all duration-200">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Kata Sandi</label>
+                                    <div class="relative group">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-cyan-500 transition-colors">
+                                            <i data-lucide="lock" class="w-4 h-4"></i>
+                                        </span>
+                                        <input type="password" id="password" name="password" required
+                                               placeholder="••••••••"
+                                               class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/80 backdrop-blur border border-sky-200/90 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/20 focus:shadow-[0_0_20px_rgba(6,182,212,0.2)] outline-none transition-all duration-200">
+                                        <button type="button" onclick="togglePassword()" aria-label="Tampilkan sandi"
+                                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-cyan-600 transition-colors">
+                                            <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between text-xs pt-0.5 gap-2">
+                                    <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer select-none">
+                                        <input type="checkbox" name="remember" class="rounded border-sky-300 text-cyan-600 focus:ring-cyan-400">
+                                        <span>Ingat sesi saya</span>
+                                    </label>
+                                    <span class="text-[11px] text-slate-400">Akses Khusus Pegawai</span>
+                                </div>
+
+                                <button type="submit"
+                                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-sky-500 hover:from-cyan-400 hover:via-blue-500 hover:to-sky-400 text-white font-semibold text-sm shadow-[0_10px_28px_-6px_rgba(14,165,233,0.65)] hover:shadow-[0_14px_34px_-6px_rgba(6,182,212,0.85)] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2">
+                                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                                    <span>Masuk ke Sistem</span>
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
