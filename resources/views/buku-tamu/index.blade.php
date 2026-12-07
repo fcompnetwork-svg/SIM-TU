@@ -6,9 +6,9 @@
 
 @section('content')
     @php
-        $tamuHariIni = \App\Models\Guest::whereDate('waktu_masuk', today())->count();
-        $tamuAktif = \App\Models\Guest::whereNull('waktu_keluar')->count();
-        $tamuSelesaiHariIni = \App\Models\Guest::whereDate('waktu_masuk', today())->whereNotNull('waktu_keluar')->count();
+        $tamuHariIni = \App\Models\Guest::whereDate('check_in', today())->count();
+        $tamuAktif = \App\Models\Guest::whereNull('check_out')->count();
+        $tamuSelesaiHariIni = \App\Models\Guest::whereDate('check_in', today())->whereNotNull('check_out')->count();
         $totalTamu = \App\Models\Guest::count();
     @endphp
     @include('partials.page-dashboard', [

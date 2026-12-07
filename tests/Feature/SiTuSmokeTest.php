@@ -280,7 +280,10 @@ class SiTuSmokeTest extends TestCase
     {
         $adminTu = User::where('role', 'admin_tu')->firstOrFail();
 
-        // 1. Kunjungan Edit
+        // 1. Kunjungan Index & Edit
+        $this->actingAs($adminTu)->get(route('kunjungan.index'))
+            ->assertStatus(200)
+            ->assertSee('Dasbor Buku Tamu Digital');
         $guest = Guest::firstOrFail();
         $this->actingAs($adminTu)->get(route('kunjungan.edit', $guest))->assertStatus(200);
         $this->actingAs($adminTu)->put(route('kunjungan.update', $guest), [
