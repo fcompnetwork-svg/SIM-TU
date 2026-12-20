@@ -100,6 +100,16 @@
                                 <div class="inline-flex items-center gap-1.5">
                                     <a href="{{ route('sppd.show', $sppd) }}" class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-medium">Detail</a>
                                     <a href="{{ route('sppd.cetak', $sppd) }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">Cetak</a>
+                                    @can('delete', $sppd)
+                                        <form method="POST" action="{{ route('sppd.destroy', $sppd) }}"
+                                              onsubmit="return confirm('Hapus data SPPD ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition" title="Hapus SPPD" aria-label="Hapus SPPD">
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </form>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

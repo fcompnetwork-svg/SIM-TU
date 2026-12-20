@@ -21,7 +21,10 @@
             @can('delete', $incomingLetter)
                 <form method="POST" action="{{ route('surat-masuk.destroy', $incomingLetter) }}" onsubmit="return confirm('Hapus arsip surat masuk ini?')">
                     @csrf @method('DELETE')
-                    <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium">Hapus</button>
+                    <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium inline-flex items-center gap-1.5">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>Hapus</span>
+                    </button>
                 </form>
             @endcan
         </div>

@@ -56,7 +56,9 @@
                                     <form method="POST" action="{{ route('klasifikasi-surat.destroy', $item) }}" onsubmit="return confirm('Hapus klasifikasi ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 text-xs font-medium">Hapus</button>
+                                        <button type="submit" class="p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition" title="Hapus Klasifikasi" aria-label="Hapus Klasifikasi">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
                                     </form>
                                 </div>
                             </td>

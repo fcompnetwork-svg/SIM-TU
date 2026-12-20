@@ -123,6 +123,16 @@
                                     @can('update', $letter)
                                         <a href="{{ route('surat-masuk.edit', $letter) }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">Edit</a>
                                     @endcan
+                                    @can('delete', $letter)
+                                        <form method="POST" action="{{ route('surat-masuk.destroy', $letter) }}"
+                                              onsubmit="return confirm('Hapus arsip surat masuk ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="p-1.5 rounded-lg text-red-600 hover:bg-red-50 transition" title="Hapus Surat Masuk" aria-label="Hapus Surat Masuk">
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </form>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

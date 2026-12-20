@@ -2,17 +2,16 @@
 
 namespace Tests\Feature;
 
-use App\Models\ActivityLog;
 use App\Models\BhpItem;
 use App\Models\BhpRequest;
 use App\Models\BhpStockOpname;
 use App\Models\BhpTransaction;
-use App\Models\Employee;
 use App\Models\GeneralLetter;
 use App\Models\Guest;
 use App\Models\IncomingLetter;
 use App\Models\LetterClassification;
 use App\Models\OfficialTravel;
+use App\Models\OutgoingLetter;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -101,7 +100,7 @@ class SiTuSmokeTest extends TestCase
 
         Storage::fake('private');
         $tempUuid = '11111111-1111-4111-8111-111111111111.png';
-        Storage::disk('private')->put('temp-scans/' . $tempUuid, 'fake-png');
+        Storage::disk('private')->put('temp-scans/'.$tempUuid, 'fake-png');
         $this->actingAs($staf)->post('/surat-masuk', [
             'nomor_agenda' => 'SM/2026/888',
             'nomor_surat' => '421/888/TEST/2026',
@@ -256,7 +255,7 @@ class SiTuSmokeTest extends TestCase
         $this->assertEquals('Menunggu', $req->status);
 
         // Cek status tanpa login
-        $this->get('/permintaan-bhp?kode=' . $req->kode_permintaan)
+        $this->get('/permintaan-bhp?kode='.$req->kode_permintaan)
             ->assertStatus(200)
             ->assertSee($req->kode_permintaan)
             ->assertSee('Menunggu');
@@ -287,7 +286,7 @@ class SiTuSmokeTest extends TestCase
         $guest = Guest::firstOrFail();
         $this->actingAs($adminTu)->get(route('kunjungan.edit', $guest))->assertStatus(200);
         $this->actingAs($adminTu)->put(route('kunjungan.update', $guest), [
-            'nama_lengkap' => $guest->nama_lengkap . ' (Edited)',
+            'nama_lengkap' => $guest->nama_lengkap.' (Edited)',
             'kategori' => $guest->kategori,
             'instansi_alamat' => $guest->instansi_alamat,
             'no_hp' => $guest->no_hp,
@@ -340,5 +339,69 @@ class SiTuSmokeTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Dasbor Monitoring Barang Keluar BHP');
     }
-}
 
+    public function test_admin_tu_dapat_melihat_icon_hapus_dan_menghapus_data_persuratan(): void
+    {
+        $adminTu = User::where('role', 'admin_tu')->firstOrFail();
+        $stafTu = User::where('role', 'staf_tu')->firstOrFail();
+
+        $incoming = IncomingLetter::firstOrFail();
+        $outgoing = OutgoingLetter::firstOrFail();
+        $sppd = OfficialTravel::firstOrFail();
+        $general = GeneralLetter::firstOrFail();
+
+        // Admin TU melihat tombol/icon hapus pada seluruh daftar menu Aplikasi Persuratan
+        $this->actingAs($adminTu)->get(route('surat-masuk.index'))
+            ->assertStatus(200)
+            ->assertSee(route('surat-masuk.destroy', $incoming), false)
+            ->assertSee('data-lucide="trash-2"', false);
+
+        $this->actingAs($adminTu)->get(route('surat-keluar.index'))
+            ->assertStatus(200)
+            ->assertSee(route('surat-keluar.destroy', $outgoing), false)
+            ->assertSee('data-lucide="trash-2"', false);
+
+        $this->actingAs($adminTu)->get(route('sppd.index'))
+            ->assertStatus(200)
+            ->assertSee(route('sppd.destroy', $sppd), false)
+            ->assertSee('data-lucide="trash-2"', false);
+
+        $this->actingAs($adminTu)->get(route('surat-umum.index'))
+            ->assertStatus(200)
+            ->assertSee(route('surat-umum.destroy', $general), false)
+            ->assertSee('data-lucide="trash-2"', false);
+
+        $this->actingAs($adminTu)->get(route('klasifikasi-surat.index'))
+            ->assertStatus(200)
+            ->assertSee('data-lucide="trash-2"', false);
+
+        // Staf TU tidak melihat tombol hapus dan ditolak jika mencoba menghapus
+        $this->actingAs($stafTu)->get(route('surat-masuk.index'))
+            ->assertStatus(200)
+            ->assertDontSee('Hapus Surat Masuk', false);
+        $this->actingAs($stafTu)->get(route('surat-keluar.index'))
+            ->assertStatus(200)
+            ->assertDontSee('Hapus Surat Keluar', false);
+        $this->actingAs($stafTu)->get(route('sppd.index'))
+            ->assertStatus(200)
+            ->assertDontSee('Hapus SPPD', false);
+        $this->actingAs($stafTu)->get(route('surat-umum.index'))
+            ->assertStatus(200)
+            ->assertDontSee('Hapus Surat Umum', false);
+        $this->actingAs($stafTu)->delete(route('surat-masuk.destroy', $incoming))->assertStatus(403);
+        $this->actingAs($stafTu)->delete(route('surat-keluar.destroy', $outgoing))->assertStatus(403);
+        $this->actingAs($stafTu)->delete(route('sppd.destroy', $sppd))->assertStatus(403);
+        $this->actingAs($stafTu)->delete(route('surat-umum.destroy', $general))->assertStatus(403);
+
+        // Admin TU dapat menghapus data dari masing-masing modul persuratan
+        $this->actingAs($adminTu)->delete(route('surat-masuk.destroy', $incoming))->assertRedirect(route('surat-masuk.index'));
+        $this->actingAs($adminTu)->delete(route('surat-keluar.destroy', $outgoing))->assertRedirect(route('surat-keluar.index'));
+        $this->actingAs($adminTu)->delete(route('sppd.destroy', $sppd))->assertRedirect(route('sppd.index'));
+        $this->actingAs($adminTu)->delete(route('surat-umum.destroy', $general))->assertRedirect(route('surat-umum.index'));
+
+        $this->assertSoftDeleted('incoming_letters', ['id' => $incoming->id]);
+        $this->assertSoftDeleted('outgoing_letters', ['id' => $outgoing->id]);
+        $this->assertSoftDeleted('official_travels', ['id' => $sppd->id]);
+        $this->assertSoftDeleted('general_letters', ['id' => $general->id]);
+    }
+}
