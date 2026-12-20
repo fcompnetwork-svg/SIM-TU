@@ -9,7 +9,12 @@
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
             <span>Kembali ke Daftar Surat Keluar</span>
         </a>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('surat-keluar.cetak', $outgoingLetter) }}"
+               class="px-3.5 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                <span>Cetak Surat Resmi</span>
+            </a>
             @can('update', $outgoingLetter)
                 <a href="{{ route('surat-keluar.edit', $outgoingLetter) }}" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">Edit Surat</a>
             @endcan
@@ -35,17 +40,47 @@
                     <dt class="text-xs text-slate-500">Nomor Surat</dt>
                     <dd class="font-semibold text-slate-900">{{ $outgoingLetter->nomor_surat }}</dd>
                 </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <dt class="text-xs text-slate-500">Sifat</dt>
+                        <dd class="font-medium text-slate-800">{{ $outgoingLetter->sifat ?: 'Biasa' }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-slate-500">Lampiran</dt>
+                        <dd class="font-medium text-slate-800">{{ $outgoingLetter->lampiran ?: '-' }}</dd>
+                    </div>
+                </div>
                 <div>
                     <dt class="text-xs text-slate-500">Tanggal Surat</dt>
-                    <dd class="text-slate-800">{{ $outgoingLetter->tanggal_surat->translatedFormat('d F Y') }}</dd>
+                    <dd class="text-slate-800">{{ $outgoingLetter->tanggal_surat->locale('id')->translatedFormat('d F Y') }}</dd>
                 </div>
                 <div>
                     <dt class="text-xs text-slate-500">Tujuan</dt>
-                    <dd class="font-medium text-slate-800">{{ $outgoingLetter->tujuan }}</dd>
+                    <dd class="font-medium text-slate-800">
+                        {!! nl2br(e($outgoingLetter->tujuan)) !!}
+                        @if(filled($outgoingLetter->tempat_tujuan))
+                            <div class="text-xs text-slate-600">di {{ $outgoingLetter->tempat_tujuan }}</div>
+                        @endif
+                    </dd>
                 </div>
+                @if(filled($outgoingLetter->isi_surat))
+                    <div>
+                        <dt class="text-xs text-slate-500">Isi Surat</dt>
+                        <dd class="text-slate-800 text-xs bg-slate-50 p-3 rounded-lg border border-slate-200/70 mt-1 leading-relaxed overflow-x-auto">
+                            {!! \App\Services\HtmlSanitizer::sanitize($outgoingLetter->isi_surat) !!}
+                        </dd>
+                    </div>
+                @endif
                 <div>
                     <dt class="text-xs text-slate-500">Ringkasan</dt>
                     <dd class="text-slate-700 text-xs leading-relaxed">{{ $outgoingLetter->ringkasan ?? '-' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-slate-500">Penandatangan</dt>
+                    <dd class="text-slate-700 text-xs">
+                        {{ $outgoingLetter->penandatangan_nama ?: 'Drs. DIRWANTO' }}
+                        ({{ $outgoingLetter->penandatangan_jabatan ?: 'Kepala Sekolah' }})
+                    </dd>
                 </div>
                 <div>
                     <dt class="text-xs text-slate-500">Dicatat Oleh</dt>

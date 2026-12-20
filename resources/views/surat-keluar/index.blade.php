@@ -103,6 +103,7 @@
                                 <div class="inline-flex items-center gap-1.5">
                                     @can('view', $letter)
                                         <a href="{{ route('surat-keluar.show', $letter) }}" class="px-2.5 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-medium">Detail</a>
+                                        <a href="{{ route('surat-keluar.cetak', $letter) }}" class="px-2.5 py-1 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium">Cetak</a>
                                     @endcan
                                     @can('update', $letter)
                                         <a href="{{ route('surat-keluar.edit', $letter) }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium">Edit</a>

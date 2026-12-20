@@ -11,7 +11,10 @@
                 Jalan Tugu Timur, Nomor 34, Sampang, Sampang, Cilacap, Jawa Tengah, 53273
             </div>
             <div class="text-[11px] text-slate-700">
-                Telepon 0282-697072 &bull; Laman: www.smp1sampang.sch.id &bull; Pos-el: smp1sampang@gmail.com
+                Telepon 0282-697072 Faksimile :
+            </div>
+            <div class="text-[11px] text-slate-700">
+                Laman : www.smp1sampang.sch.id Pos-el : smp1sampang@gmail.com
             </div>
         </div>
         <div class="w-20 shrink-0 flex justify-center">

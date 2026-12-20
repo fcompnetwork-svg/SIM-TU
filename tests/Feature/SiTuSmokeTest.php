@@ -404,4 +404,49 @@ class SiTuSmokeTest extends TestCase
         $this->assertSoftDeleted('official_travels', ['id' => $sppd->id]);
         $this->assertSoftDeleted('general_letters', ['id' => $general->id]);
     }
+
+    public function test_surat_keluar_format_resmi_dan_cetak(): void
+    {
+        $stafTu = User::where('role', 'staf_tu')->firstOrFail();
+        $cls = LetterClassification::firstOrFail();
+
+        $this->actingAs($stafTu)->post(route('surat-keluar.store'), [
+            'nomor_surat' => '400.3.5.6/361/15.4.76',
+            'classification_id' => $cls->id,
+            'tanggal_surat' => '2026-10-27',
+            'sifat' => 'Terbatas',
+            'lampiran' => '-',
+            'tujuan' => "Kepala Dinas P dan K\nKabupaten Cilacap",
+            'tempat_tujuan' => 'CILACAP',
+            'perihal' => 'Usulan Data Prioritas Calon Penerima PIP SMP Fase 2 Tahun 2026',
+            'isi_surat' => '<p>Dengan hormat, kami sampaikan usulan calon penerima PIP.<script>alert(1)</script></p>',
+            'penandatangan_jabatan' => 'Kepala Sekolah',
+            'penandatangan_nama' => 'Drs. DIRWANTO',
+            'penandatangan_pangkat' => 'Pembina Utama Muda',
+            'penandatangan_nip' => '196705121995121002',
+        ])->assertRedirect();
+
+        $letter = OutgoingLetter::where('nomor_surat', '400.3.5.6/361/15.4.76')->firstOrFail();
+
+        $this->actingAs($stafTu)->get(route('surat-keluar.index'))
+            ->assertStatus(200)
+            ->assertSee(route('surat-keluar.cetak', $letter), false);
+
+        $this->actingAs($stafTu)->get(route('surat-keluar.show', $letter))
+            ->assertStatus(200)
+            ->assertSee(route('surat-keluar.cetak', $letter), false)
+            ->assertSee('Terbatas');
+
+        $this->actingAs($stafTu)->get(route('surat-keluar.cetak', $letter))
+            ->assertStatus(200)
+            ->assertSee('Sampang, 27 Oktober 2026')
+            ->assertSee('400.3.5.6/361/15.4.76')
+            ->assertSee('Terbatas')
+            ->assertSee('Yth. Kepala Dinas P dan K')
+            ->assertSee('CILACAP')
+            ->assertSee('Drs. DIRWANTO')
+            ->assertSee('Pembina Utama Muda')
+            ->assertSee('NIP. 196705121995121002')
+            ->assertDontSee('<script>', false);
+    }
 }

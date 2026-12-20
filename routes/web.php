@@ -107,6 +107,7 @@ Route::middleware(['auth', 'role:kepala_sekolah,admin_tu,staf_tu,piket'])->group
     Route::middleware('role:kepala_sekolah,admin_tu,staf_tu')->group(function () {
         Route::get('/surat-keluar', [OutgoingLetterController::class, 'index'])->name('surat-keluar.index');
         Route::get('/surat-keluar/{outgoingLetter}', [OutgoingLetterController::class, 'show'])->name('surat-keluar.show');
+        Route::get('/surat-keluar/{outgoingLetter}/cetak', [OutgoingLetterController::class, 'cetak'])->name('surat-keluar.cetak');
     });
 
     // Surat Perjalanan Dinas (SPPD)
