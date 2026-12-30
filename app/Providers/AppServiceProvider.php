@@ -20,6 +20,7 @@ use App\Policies\SuratKeluarPolicy;
 use App\Policies\SuratMasukPolicy;
 use App\Policies\SuratPerjalananDinasPolicy;
 use App\Policies\SuratUmumPolicy;
+use Carbon\Carbon;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -36,6 +37,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Carbon::setLocale(config('app.locale', 'id'));
+
         Gate::policy(IncomingLetter::class, SuratMasukPolicy::class);
         Gate::policy(OutgoingLetter::class, SuratKeluarPolicy::class);
         Gate::policy(OfficialTravel::class, SuratPerjalananDinasPolicy::class);
@@ -48,7 +51,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(BhpStockOpname::class, BhpPolicy::class);
 
         RateLimiter::for('login', function (Request $request) {
-            $key = Str::transliterate(Str::lower($request->string('email')) . '|' . $request->ip());
+            $key = Str::transliterate(Str::lower($request->string('email')).'|'.$request->ip());
 
             return Limit::perMinute(5)->by($key)->response(function (Request $request, array $headers) {
                 $retryAfter = $headers['Retry-After'] ?? 60;

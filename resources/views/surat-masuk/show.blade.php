@@ -63,11 +63,11 @@
                     </div>
                     <div>
                         <dt class="text-xs text-slate-500">Tanggal Surat</dt>
-                        <dd class="text-slate-700">{{ $incomingLetter->tanggal_surat->translatedFormat('d F Y') }}</dd>
+                        <dd class="text-slate-700">{{ $incomingLetter->tanggal_surat->format('d/m/Y') }}</dd>
                     </div>
                     <div>
                         <dt class="text-xs text-slate-500">Tanggal Diterima</dt>
-                        <dd class="text-slate-700">{{ $incomingLetter->tanggal_diterima->translatedFormat('d F Y') }}</dd>
+                        <dd class="text-slate-700">{{ $incomingLetter->tanggal_diterima->format('d/m/Y') }}</dd>
                     </div>
                 </dl>
             </div>

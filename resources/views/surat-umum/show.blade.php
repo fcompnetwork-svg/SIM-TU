@@ -42,7 +42,7 @@
                 </div>
                 <div>
                     <dt class="text-xs text-slate-500">Tanggal Surat</dt>
-                    <dd class="text-slate-800">{{ $generalLetter->tanggal_surat->translatedFormat('d F Y') }}</dd>
+                    <dd class="text-slate-800">{{ $generalLetter->tanggal_surat->format('d/m/Y') }}</dd>
                 </div>
                 <div>
                     <dt class="text-xs text-slate-500">Pihak Terkait / Penerima</dt>

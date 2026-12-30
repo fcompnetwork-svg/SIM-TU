@@ -509,6 +509,7 @@
             if (window.lucide) lucide.createIcons();
         });
     </script>
+    @include('partials.indonesian-datepicker')
     @stack('scripts')
 </body>
 </html>
